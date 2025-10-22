@@ -1,0 +1,462 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>GameFunWorld 🎉 - Play, Spin & Win Daily Games!</title>
+  <meta name="description" content="GameFunWorld: Mini games, fun quizzes, spin & win and puzzles in English, Hindi and Bengali. Play daily and share your score!" />
+  <meta property="og:title" content="GameFunWorld: Play, Spin & Win!" />
+  <meta property="og:description" content="Daily Mini Games, Quizzes and Puzzles in 3 languages. Join the fun!" />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#4F46E5" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700&family=Nunito:wght@400;600&display=swap" rel="stylesheet">
+
+  <!-- Basic styles (no external CSS frameworks required) -->
+  <style>
+    :root{
+      --primary:#4F46E5; /* indigo */
+      --accent:#FACC15;  /* yellow */
+      --pink:#F472B6;
+      --green:#34D399;
+      --bg:#F0F9FF;
+      --text:#1F2937;
+      --card:#ffffff;
+      --radius:14px;
+      --shadow: 0 8px 30px rgba(15,23,42,0.08);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family:'Poppins', 'Nunito', system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background:linear-gradient(180deg, var(--bg), #ffffff);
+      color:var(--text);
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      -webkit-tap-highlight-color:transparent;
+    }
+
+    /* Layout */
+    .container{max-width:1100px;margin:0 auto;padding:18px;}
+    header{position:sticky;top:0;z-index:60;background:var(--primary);box-shadow:0 8px 30px rgba(0,0,0,0.12);border-bottom:6px solid rgba(255,255,255,0.03)}
+    .header-inner{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:14px 18px;color:white;max-width:1100px;margin:0 auto}
+    .brand{display:flex;align-items:center;gap:12px;cursor:pointer}
+    .brand .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,#7C3AED,#06B6D4);display:flex;align-items:center;justify-content:center;font-weight:800;color:white;font-size:20px;box-shadow:0 6px rgba(0,0,0,0.12)}
+    .brand h1{font-size:18px;margin:0}
+    .lang-select{background:transparent;border:1px solid rgba(255,255,255,0.18);color:white;padding:8px 10px;border-radius:10px;font-weight:600;}
+    .nav-btn{background:var(--accent);color:var(--primary);padding:8px 12px;border-radius:10px;font-weight:700;border:0;cursor:pointer;box-shadow:0 8px rgba(0,0,0,0.08)}
+    /* Hero */
+    .hero{display:grid;grid-template-columns:1fr;gap:18px;padding:28px;background:linear-gradient(180deg,rgba(255,255,255,0.6),transparent);border-radius:18px;box-shadow:var(--shadow);margin-top:18px}
+    .hero-title{font-size:28px;margin:0;color:var(--primary);font-weight:800;line-height:1.05}
+    .hero-sub{margin-top:6px;color:#374151;font-weight:600}
+    .center-cta{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:14px}
+    .cta-btn{background:var(--accent);color:var(--primary);padding:14px 22px;border-radius:12px;font-weight:800;border:0;cursor:pointer;box-shadow:0 12px rgba(79,70,229,0.12);font-size:18px}
+    .small-muted{color:#6B7280;font-size:14px}
+
+    /* Grid cards */
+    .grid{display:grid;grid-template-columns:repeat(1,1fr);gap:14px;margin-top:18px}
+    @media(min-width:720px){.grid{grid-template-columns:repeat(3,1fr)}}
+    .card{background:var(--card);border-radius:var(--radius);padding:18px;text-align:center;box-shadow:var(--shadow);cursor:pointer;border-bottom:6px solid rgba(0,0,0,0.03);transition:transform .18s ease, box-shadow .18s ease}
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 50px rgba(15,23,42,0.09)}
+    .card-icon{font-size:48px}
+    .card h3{margin:10px 0 6px 0;font-size:18px}
+    .card p{margin:0;color:#6B7280;font-weight:600}
+
+    /* Sections */
+    .section{margin-top:22px}
+    .section .section-title{font-size:20px;color:var(--primary);font-weight:800;margin-bottom:12px;display:flex;align-items:center;gap:12px}
+
+    /* Game area card */
+    .game-wrap{background:var(--card);padding:18px;border-radius:16px;box-shadow:var(--shadow);margin-top:18px;}
+    .progress{height:10px;background:#F3F4F6;border-radius:8px;overflow:hidden;margin-bottom:12px}
+    .progress > i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),var(--pink));width:0%;transition:width .5s ease}
+
+    /* Quiz options */
+    .options{display:flex;flex-direction:column;gap:10px}
+    .opt{padding:14px;border-radius:12px;color:white;font-weight:800;font-size:16px;cursor:pointer;box-shadow:0 10px rgba(0,0,0,0.06);transition:transform .12s ease,box-shadow .12s ease}
+    .opt:hover{transform:translateY(-4px)}
+    .opt.a{background:#3B82F6} /* blue */
+    .opt.b{background:#F59E0B} /* amber */
+    .opt.c{background:#F472B6} /* pink */
+    .opt.d{background:#10B981} /* green */
+    .opt.correct{box-shadow:0 0 18px rgba(16,185,129,0.45);background:#059669}
+    .opt.wrong{background:#EF4444}
+
+    /* Spin wheel */
+    .spin-wrap{text-align:center}
+    #wheel{width:300px;height:300px;border-radius:50%;overflow:hidden;display:inline-block;transform:rotate(0deg);transition:transform 6s cubic-bezier(.25,.1,0,1)}
+    .wheel-seg{width:50%;height:50%;position:absolute;left:50%;top:50%;transform-origin:0% 0%}
+    .spin-btn{background:var(--pink);color:white;padding:12px 18px;border-radius:12px;border:0;font-weight:800;cursor:pointer;box-shadow:0 12px rgba(244,114,182,0.12)}
+
+    /* Puzzle options (emoji/image) */
+    .puzzle-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+    .puzzle-item{background:#fff;border-radius:12px;padding:18px;text-align:center;font-size:36px;cursor:pointer;box-shadow:var(--shadow);transition:transform .12s ease}
+    .puzzle-item:hover{transform:translateY(-6px)}
+    .puzzle-item.correct{box-shadow:0 0 18px rgba(16,185,129,0.45);background:linear-gradient(180deg,#ECFCCB,#BBF7D0)}
+    .puzzle-item.wrong{background:linear-gradient(180deg,#FEE2E2,#FECACA)}
+
+    /* result */
+    .result-big{font-size:48px;font-weight:900;color:var(--primary)}
+    .actions-row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+
+    /* Footer */
+    footer{margin-top:28px;padding:22px 0;background:linear-gradient(180deg,var(--primary),#6D28D9);color:white;border-radius:12px;margin-bottom:18px}
+    .footer-links{display:flex;gap:16px;justify-content:center;flex-wrap:wrap;font-weight:700}
+
+    /* popup */
+    .popup{position:fixed;left:50%;top:12%;transform:translateX(-50%);background:white;padding:16px 22px;border-radius:12px;box-shadow:0 20px 60px rgba(0,0,0,0.18);z-index:80;display:none;font-weight:800}
+    .confetti{position:fixed;width:10px;height:14px;border-radius:3px;z-index:90;pointer-events:none;animation:fall 2.2s linear forwards}
+    @keyframes fall{0%{transform:translateY(-20vh) rotate(0)}100%{transform:translateY(100vh) rotate(720deg);opacity:0}}
+
+    /* floating social ad container right bottom */
+    .floating-ad{position:fixed;right:12px;bottom:12px;z-index:70;width:88%;max-width:320px;border-radius:12px;overflow:hidden;box-shadow:var(--shadow)}
+    @media(min-width:720px){.floating-ad{width:300px}}
+
+    /* small util */
+    .muted{color:#6B7280;font-size:13px}
+    .hidden{display:none}
+  </style>
+</head>
+
+<body>
+  <header>
+    <div class="header-inner container">
+      <div class="brand" onclick="navigate('home')">
+        <div class="logo">GF</div>
+        <div>
+          <h1>GameFunWorld</h1>
+          <div class="small-muted">Play, Spin & Win 🎡</div>
+        </div>
+      </div>
+
+      <div style="display:flex;gap:10px;align-items:center">
+        <select id="lang" class="lang-select" onchange="switchLang(this.value)">
+          <option value="en">English</option>
+          <option value="hi">हिन्दी</option>
+          <option value="bn">বাংলা</option>
+        </select>
+        <button class="nav-btn" onclick="navigate('home')">Home</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Top Banner ad (728x90) -->
+    <div id="top-banner" style="display:flex;justify-content:center;margin-top:14px">
+      <!-- Banner 728x90 -->
+      <div id="banner-728" style="width:728px;max-width:100%;border-radius:12px;overflow:hidden">
+        <script type="text/javascript">
+          atOptions = {
+            'key' : '4f36f5b54dc7bf98ca186ef780aab5bd',
+            'format' : 'iframe',
+            'height' : 90,
+            'width' : 728,
+            'params' : {}
+          };
+        </script>
+        <script type="text/javascript" src="//www.highperformanceformat.com/4f36f5b54dc7bf98ca186ef780aab5bd/invoke.js"></script>
+      </div>
+    </div>
+
+    <div id="app-content">
+      <!-- Dynamic content from JS -->
+    </div>
+
+    <!-- Footer -->
+    <footer>
+      <div class="container">
+        <div class="footer-links">
+          <a href="#" onclick="navigate('home');return false">Home</a>
+          <a href="#" onclick="alert('About page placeholder');return false">About</a>
+          <a href="#" onclick="alert('Contact page placeholder');return false">Contact</a>
+          <a href="#" onclick="alert('Privacy placeholder');return false">Privacy Policy</a>
+        </div>
+        <div style="text-align:center;margin-top:12px" id="social-bar-footer">
+          <!-- Social Bar Ad Code (exact) -->
+          <script type='text/javascript' src='//pl27801528.effectivegatecpm.com/50/60/2c/50602c1420662150ce34e12dfaa1f501.js'></script>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Floating Native Ad (right bottom) - container for native banner -->
+  <div id="floating-ad-native" class="floating-ad">
+    <div style="background:#fff;padding:12px">
+      <div id="container-d77e452dbe916edb7b887e9f7a3cf964"></div>
+      <script async="async" data-cfasync="false" src="//pl27904020.effectivegatecpm.com/d77e452dbe916edb7b887e9f7a3cf964/invoke.js"></script>
+    </div>
+  </div>
+
+  <!-- Popup message -->
+  <div id="popup" class="popup"></div>
+
+  <!-- JS: All logic (vanilla) -->
+  <script>
+    /***** TRANSLATIONS & DATA *****/
+    const TEXT = {
+      en: {
+        tagline: "Welcome to GameFunWorld 🎉 – Play, Spin & Win!",
+        sub: "Mini Games, Fun Quizzes & Daily Challenges in 3 languages!",
+        start: "Start Playing",
+        quizZone: "🧠 Brain Quizzes",
+        spinZone: "🎡 Spin & Win",
+        puzzleZone: "🧩 Puzzle Zone",
+        loading: "Loading...",
+        correct: "Correct!",
+        wrong: "Oops!",
+        result: "Your Results",
+        playAgain: "Play Again",
+        playAnother: "Play Another Game",
+        share: "Share Score",
+        win: "You Won!"
+      },
+      hi: {
+        tagline: "GameFunWorld में आपका स्वागत 🎉 – खेलें, स्पिन करें और जीतें!",
+        sub: "3 भाषाओं में मिनी गेम्स, मजेदार क्विज़ और दैनिक चुनौतियाँ!",
+        start: "खेलना शुरू करें",
+        quizZone: "🧠 ब्रेन क्विज़",
+        spinZone: "🎡 स्पिन और जीतें",
+        puzzleZone: "🧩 पहेली क्षेत्र",
+        loading: "लोड हो रहा है...",
+        correct: "सही!",
+        wrong: "ओह!",
+        result: "आपके परिणाम",
+        playAgain: "फिर से खेलें",
+        playAnother: "एक और खेलें",
+        share: "स्कोर साझा करें",
+        win: "आप जीत गए!"
+      },
+      bn: {
+        tagline: "GameFunWorld এ স্বাগতম 🎉 – খেলুন, স্পিন করুন এবং জিতুন!",
+        sub: "৩টি ভাষায় মিনি গেম, মজাদার কুইজ এবং দৈনিক চ্যালেঞ্জ!",
+        start: "খেলা শুরু করুন",
+        quizZone: "🧠 ব্রেন কুইজ",
+        spinZone: "🎡 স্পিন এবং জিতুন",
+        puzzleZone: "🧩 ধাঁধার জোন",
+        loading: "লোড হচ্ছে...",
+        correct: "সঠিক!",
+        wrong: "ওহ!",
+        result: "আপনার ফলাফল",
+        playAgain: "আবার খেলুন",
+        playAnother: "অন্য একটি খেলুন",
+        share: "স্কোর শেয়ার করুন",
+        win: "আপনি জিতেছেন!"
+      }
+    };
+
+    // Basic quizzes (small set; can be expanded)
+    const QUIZZES = [
+      {
+        id: 'q1',
+        title: { en:'IQ Brain Test', hi:'IQ टेस्ट', bn:'আইকিউ টেস্ট' },
+        questions: [
+          {
+            q: {
+              en: "Which number comes next: 1, 4, 9, 16, ?",
+              hi: "अगला नंबर क्या है: 1, 4, 9, 16, ?",
+              bn: "পরের সংখ্যাটি কী: 1, 4, 9, 16, ?"
+            },
+            options: [
+              { en:'20', hi:'20', bn:'20' },
+              { en:'25', hi:'25', bn:'25' }, // correct
+              { en:'36', hi:'36', bn:'36' },
+              { en:'32', hi:'32', bn:'32' }
+            ],
+            answer:1
+          },
+          {
+            q:{en:"Which planet is known as the Red Planet?", hi:"कौनसा ग्रह लाल ग्रह के नाम से जाना जाता है?", bn:"কোন গ্রহটি লাল গ্রহ নামে পরিচিত?"},
+            options:[
+              {en:"Venus",hi:"शुक्र",bn:"শুক্র"},
+              {en:"Mars",hi:"मंगल",bn:"মঙ্গল"}, // correct
+              {en:"Jupiter",hi:"बृहस्पति",bn:"বৃহস্পতি"},
+              {en:"Saturn",hi:"शनि",bn:"শনি"}
+            ],
+            answer:1
+          }
+        ]
+      },
+      {
+        id:'q2',
+        title:{en:'Movie Emoji Guess',hi:'मूवी इमोजी',bn:'মুভি ইমোজি'},
+        questions:[
+          {
+            q:{en:'🦁👑',hi:'🦁👑',bn:'🦁👑'},
+            options:[
+              {en:'The Lion King',hi:'द लायन किंग',bn:'দ্য লায়ন কিং'}, // correct
+              {en:'Jungle Book',hi:'जंगल बुक',bn:'জঙ্গল বুক'},
+              {en:'Zootopia',hi:'ज़ूटोपिया',bn:'জুটোপিয়া'},
+              {en:'Brave',hi:'ब्रेव',bn:'ব্রেভ'}
+            ],
+            answer:0
+          }
+        ]
+      }
+    ];
+
+    // Puzzles (emoji based to avoid external images)
+    const PUZZLES = [
+      {
+        id:'p1',
+        title:{en:'Find the Odd One Out',hi:'विषम पहचानें',bn:'বিজোড়টি খুঁজে'},
+        questions:[
+          { q:{en:'Which emoji is odd?',hi:'कौन अनोखा है?',bn:'কোনটি বিজোড়?'}, options:[{en:'🍎'},{en:'🍎'},{en:'🍏'},{en:'🍎'}], answer:2 },
+          { q:{en:'Which is not cat/dog?',hi:'कौन जानवर बिल्ली/कुत्ता नहीं है?',bn:'কোনটি বিড়াল/কুকুর নয়?'}, options:[{en:'🐶'},{en:'🐱'},{en:'🐭'},{en:'🦊'}], answer:2 }
+        ]
+      }
+    ];
+
+    // Spin prizes
+    const SPIN_PRIZES = [
+      {text:'+10 points', value:10, color:'#10B981'},
+      {text:'Try Again', value:0, color:'#FCD34D'},
+      {text:'+50 points', value:50, color:'#3B82F6'},
+      {text:'Bonus Quiz', value:0, color:'#F472B6'},
+      {text:'100 coins', value:100, color:'#F59E0B'},
+      {text:'Lose Turn', value:-10, color:'#EF4444'},
+      {text:'Mystery', value:200, color:'#9333EA'},
+      {text:'Double', value:0, color:'#06B6D4'}
+    ];
+
+    /***** APP STATE *****/
+    const state = {
+      lang: localStorage.getItem('gfw_lang') || (navigator.language && navigator.language.split('-')[0]) || 'en',
+      page: 'home',
+      quiz: null,
+      quizIndex:0,
+      quizScore:0,
+      puzzle:null,
+      puzzleIndex:0,
+      spinResult: null,
+      reward:0
+    };
+
+    // Initialize lang selector
+    document.getElementById('lang').value = state.lang;
+
+    /***** UTILS *****/
+    function t(key){ return TEXT[state.lang][key] || TEXT['en'][key] || ''; }
+    function safeText(obj){ return (obj && obj[state.lang]) || obj && obj['en'] || '' }
+
+    /***** NAVIGATION & RENDER *****/
+    function navigate(page){
+      state.page = page;
+      render();
+      window.scrollTo({top:0,behavior:'smooth'});
+    }
+
+    function switchLang(l){
+      state.lang = l;
+      localStorage.setItem('gfw_lang', l);
+      document.getElementById('lang').value = l;
+      render();
+    }
+
+    // Render home
+    function renderHome(){
+      const app = document.getElementById('app-content');
+      app.innerHTML = `
+        <div class="hero">
+          <div class="hero" style="background:transparent;padding:0">
+            <div class="hero" style="display:flex;flex-direction:column;gap:10px">
+              <h2 class="hero-title">${t('tagline')}</h2>
+              <p class="hero-sub">${t('sub')}</p>
+              <div class="center-cta">
+                <button class="cta-btn" onclick="startAll()">${t('start')}</button>
+              </div>
+              <div class="small-muted">Play quick 1-2 minute games for best fun & ad impressions</div>
+            </div>
+          </div>
+
+          <div class="game-wrap" style="margin-top:18px">
+            <div class="section">
+              <div class="section-title">${t('quizZone')}</div>
+              <div class="grid">
+                ${QUIZZES.map(q => `
+                  <div class="card" onclick="startQuiz('${q.id}')">
+                    <div class="card-icon">🧠</div>
+                    <h3>${safeText(q.title)}</h3>
+                    <p class="muted">Quick ${q.questions.length} question quiz</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-title">${t('spinZone')}</div>
+              <div class="grid">
+                <div class="card" onclick="navigate('spin')">
+                  <div class="card-icon">🎡</div>
+                  <h3>${t('spinZone')}</h3>
+                  <p class="muted">Try your luck. Win points & bonuses</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="section">
+              <div class="section-title">${t('puzzleZone')}</div>
+              <div class="grid">
+                ${PUZZLES.map(p => `
+                  <div class="card" onclick="startPuzzle('${p.id}')">
+                    <div class="card-icon">🧩</div>
+                    <h3>${safeText(p.title)}</h3>
+                    <p class="muted">Quick visual puzzles</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderQuiz(){
+      const q = QUIZZES.find(x=>x.id===state.quiz);
+      if(!q){ navigate('home'); return; }
+      const question = q.questions[state.quizIndex];
+      const total = q.questions.length;
+      const progress = Math.round(((state.quizIndex)/total)*100);
+
+      let optionsHtml = '';
+      const colors = ['a','b','c','d'];
+      question.options.forEach((opt,i)=>{
+        const cls = colors[i%4];
+        optionsHtml += `<div class="opt ${cls}" data-i="${i}" onclick="answerQuiz(${i})">${String.fromCharCode(65+i)}. ${opt[state.lang]||opt['en']}</div>`;
+      });
+
+      document.getElementById('app-content').innerHTML = `
+        <div class="game-wrap">
+          <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px">
+            <div><strong>${safeText(q.title)}</strong></div>
+            <div class="muted">${state.quizIndex+1}/${total}</div>
+          </div>
+          <div class="progress"><i style="width:${progress}%"></i></div>
+          <div style="background:linear-gradient(90deg,#EEF2FF,#FFF6ED);padding:16px;border-radius:12px;margin-bottom:12px">
+            <div style="font-size:18px;font-weight:800">${question.q[state.lang]||question.q['en']}</div>
+          </div>
+
+          <div class="options">${optionsHtml}</div>
+
+          <div style="margin-top:14px;text-align:center" id="native-holder-quiz">
+            <!-- Native Banner Ad (below quiz) -->
+            <div style="background:#fff;padding:8px;border-radius:10px">
+              <div id="container-d77e452dbe916edb7b887e9f7a3cf964-quiz"></div>
+              <script async="async" data-cfasync="false" src="//pl27904020.effectivegatecpm.com/d77e452dbe916edb7b887e9f7a3cf964/invoke.js"></script>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSpin(){
+      // wheel built with CSS/HTML segments
+      const segCount = SPIN_PRIZES.length;
+      const angle = 360/segCount;
+      let segs = '';
+      for(let i=0;i<segCount;i++){
+        const rot = i*angle;
+        const color = SPIN_PRIZES[i].color;
+        segs += `<div class="wheel-seg" style="transform:ro
